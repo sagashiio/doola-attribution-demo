@@ -14,13 +14,6 @@
           <span class="pill">Post-purchase demo</span>
         </div>
 
-        <div class="progress" aria-live="polite">
-          <span id="progress-label">Step 1 of 3</span>
-          <div class="progress-track" aria-hidden="true">
-            <span id="progress-bar"></span>
-          </div>
-        </div>
-
         <header class="intro">
           <p class="eyebrow">Thanks for signing up</p>
           <h1 id="widget-title">How did you first hear about doola?</h1>
@@ -31,17 +24,25 @@
         </header>
 
         <form id="attribution-form" novalidate>
-          <fieldset class="step" id="category-step">
-            <legend>Choose the closest match</legend>
-            <div class="choice-grid" id="category-options"></div>
-          </fieldset>
+          <section class="field" id="category-step">
+            <label class="sr-only" for="category-select">How did you first hear about doola?</label>
+            <div class="select-wrap">
+              <select id="category-select" name="category" required>
+                <option value="" selected disabled>Select an answer</option>
+              </select>
+            </div>
+          </section>
 
-          <fieldset class="step is-hidden" id="detail-step">
-            <legend id="detail-legend">Tell us a little more</legend>
-            <div class="choice-list" id="detail-options"></div>
-          </fieldset>
+          <section class="field is-hidden" id="detail-step">
+            <label id="detail-label" for="detail-select">Which one best matches?</label>
+            <div class="select-wrap">
+              <select id="detail-select" name="detail" required disabled>
+                <option value="" selected disabled>Select an answer</option>
+              </select>
+            </div>
+          </section>
 
-          <section class="step is-hidden" id="follow-up-step" aria-labelledby="follow-up-label">
+          <section class="field is-hidden" id="follow-up-step" aria-labelledby="follow-up-label">
             <label class="textarea-label" id="follow-up-label" for="follow-up-answer"></label>
             <textarea
               id="follow-up-answer"

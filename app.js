@@ -59,89 +59,61 @@ const groupedOptions = attributionOptions.reduce((groups, item) => {
   return groups;
 }, new Map());
 
-const categoryOptions = document.querySelector("#category-options");
+const categorySelect = document.querySelector("#category-select");
 const detailStep = document.querySelector("#detail-step");
-const detailLegend = document.querySelector("#detail-legend");
-const detailOptions = document.querySelector("#detail-options");
+const detailSelect = document.querySelector("#detail-select");
 const followUpStep = document.querySelector("#follow-up-step");
 const followUpLabel = document.querySelector("#follow-up-label");
 const followUpAnswer = document.querySelector("#follow-up-answer");
 const formActions = document.querySelector("#form-actions");
 const form = document.querySelector("#attribution-form");
 const formError = document.querySelector("#form-error");
-const progressLabel = document.querySelector("#progress-label");
-const progressBar = document.querySelector("#progress-bar");
 const resultPanel = document.querySelector("#result-panel");
 const resultSummary = document.querySelector("#result-summary");
 const resetButton = document.querySelector("#reset-button");
 const resultResetButton = document.querySelector("#result-reset-button");
 
-function optionCountText(count) {
-  return count === 1 ? "1 option" : `${count} options`;
-}
-
-function createChoice({ name, value, meta, checked = false }) {
-  const id = `${name}-${value}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const label = document.createElement("label");
-  label.className = "choice";
-  label.setAttribute("for", id);
-
-  const input = document.createElement("input");
-  input.id = id;
-  input.name = name;
-  input.type = "radio";
-  input.value = value;
-  input.required = true;
-  input.checked = checked;
-
-  const title = document.createElement("span");
-  title.className = "choice-title";
-  title.textContent = value;
-
-  const metaText = document.createElement("span");
-  metaText.className = "choice-meta";
-  metaText.textContent = meta;
-
-  label.append(input, title, metaText);
-  return label;
+function createPlaceholderOption() {
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "Select an answer";
+  option.disabled = true;
+  option.selected = true;
+  return option;
 }
 
 function renderCategories() {
-  categoryOptions.replaceChildren();
+  categorySelect.replaceChildren(createPlaceholderOption());
 
-  for (const [category, items] of groupedOptions) {
-    const choice = createChoice({
-      name: "category",
-      value: category,
-      meta: optionCountText(items.length),
-      checked: state.category === category,
-    });
+  for (const category of groupedOptions.keys()) {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    option.selected = state.category === category;
 
-    categoryOptions.append(choice);
+    categorySelect.append(option);
   }
 }
 
 function renderDetails(category) {
-  detailOptions.replaceChildren();
+  detailSelect.replaceChildren(createPlaceholderOption());
 
   if (!category || !groupedOptions.has(category)) {
     detailStep.classList.add("is-hidden");
+    detailSelect.disabled = true;
     return;
   }
 
-  detailLegend.textContent = "Which one best matches?";
-
   for (const item of groupedOptions.get(category)) {
-    const choice = createChoice({
-      name: "detail",
-      value: item.option,
-      meta: "Required",
-      checked: state.detail === item.option,
-    });
+    const option = document.createElement("option");
+    option.value = item.option;
+    option.textContent = item.option;
+    option.selected = state.detail === item.option;
 
-    detailOptions.append(choice);
+    detailSelect.append(option);
   }
 
+  detailSelect.disabled = false;
   detailStep.classList.remove("is-hidden");
 }
 
@@ -169,12 +141,6 @@ function showFollowUp() {
   formActions.classList.remove("is-hidden");
 }
 
-function setProgress() {
-  const step = state.detail ? 3 : state.category ? 2 : 1;
-  progressLabel.textContent = state.detail ? "Ready to submit" : `Step ${step} of 3`;
-  progressBar.style.width = `${(step / 3) * 100}%`;
-}
-
 function hideError() {
   formError.textContent = "";
   formError.classList.add("is-hidden");
@@ -196,7 +162,6 @@ function resetForm() {
   renderCategories();
   renderDetails("");
   showFollowUp();
-  setProgress();
 }
 
 function renderResult(payload) {
@@ -220,29 +185,23 @@ function renderResult(payload) {
 
   form.classList.add("is-hidden");
   resultPanel.classList.remove("is-hidden");
-  progressLabel.textContent = "Submitted";
 }
 
-categoryOptions.addEventListener("change", (event) => {
-  if (event.target.name !== "category") return;
-
-  state.category = event.target.value;
+categorySelect.addEventListener("change", () => {
+  state.category = categorySelect.value;
   state.detail = "";
+  detailSelect.value = "";
   followUpAnswer.value = "";
   hideError();
   renderDetails(state.category);
   showFollowUp();
-  setProgress();
 });
 
-detailOptions.addEventListener("change", (event) => {
-  if (event.target.name !== "detail") return;
-
-  state.detail = event.target.value;
+detailSelect.addEventListener("change", () => {
+  state.detail = detailSelect.value;
   followUpAnswer.value = "";
   hideError();
   showFollowUp();
-  setProgress();
 });
 
 form.addEventListener("submit", (event) => {
@@ -266,4 +225,3 @@ resetButton.addEventListener("click", resetForm);
 resultResetButton.addEventListener("click", resetForm);
 
 renderCategories();
-setProgress();
