@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>doola attribution demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="widget" aria-labelledby="widget-title">
+        <div class="brand-row">
+          <span class="brand-mark" aria-label="doola">doola</span>
+          <span class="pill">Post-purchase demo</span>
+        </div>
+
+        <div class="progress" aria-live="polite">
+          <span id="progress-label">Step 1 of 3</span>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-bar"></span>
+          </div>
+        </div>
+
+        <header class="intro">
+          <p class="eyebrow">Thanks for signing up</p>
+          <h1 id="widget-title">How did you first hear about doola?</h1>
+          <p>
+            This information is incredibly helpful as it helps us work with more
+            amazing founders just like you.
+          </p>
+        </header>
+
+        <form id="attribution-form" novalidate>
+          <fieldset class="step" id="category-step">
+            <legend>Choose the closest match</legend>
+            <div class="choice-grid" id="category-options"></div>
+          </fieldset>
+
+          <fieldset class="step is-hidden" id="detail-step">
+            <legend id="detail-legend">Tell us a little more</legend>
+            <div class="choice-list" id="detail-options"></div>
+          </fieldset>
+
+          <section class="step is-hidden" id="follow-up-step" aria-labelledby="follow-up-label">
+            <label class="textarea-label" id="follow-up-label" for="follow-up-answer"></label>
+            <textarea
+              id="follow-up-answer"
+              name="followUpAnswer"
+              rows="4"
+              placeholder="Optional"
+            ></textarea>
+          </section>
+
+          <p class="form-error is-hidden" id="form-error" role="alert"></p>
+
+          <div class="actions is-hidden" id="form-actions">
+            <button class="button button-primary" type="submit">Submit</button>
+            <button class="button button-secondary" type="button" id="reset-button">Start over</button>
+          </div>
+        </form>
+
+        <section class="result is-hidden" id="result-panel" aria-live="polite">
+          <p class="result-kicker">Submitted</p>
+          <h2>Thanks for sharing.</h2>
+          <dl id="result-summary"></dl>
+          <button class="button button-secondary" type="button" id="result-reset-button">Try another path</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
